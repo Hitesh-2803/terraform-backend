@@ -1,0 +1,17 @@
+name : text
+trigger : none
+pool : nightkapool
+steps :
+- task: TerraformInstaller@1
+  displayName: terraform install
+  inputs:
+    terraformVersion: 'latest'
+- task: TerraformTask@5
+  displayName: terraform init
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    backendServiceArm: 'nightkiservice'
+    backendAzureRmStorageAccountName: 'dkcstorageaccount'
+    backendAzureRmContainerName: 'dkccontainer'
+    backendAzureRmKey: 'qwerty.tfstate'
