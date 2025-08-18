@@ -1,9 +1,5 @@
 terraform {
   backend "azurerm" {
-    resource_group_name   = "ticketcounter"
-    storage_account_name  = "ticketmanagement"
-    container_name        = "ticketcontainer"
-    key                   = "terraform.tfstate"
   }
 
   required_providers {
